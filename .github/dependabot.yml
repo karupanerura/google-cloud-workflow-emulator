@@ -1,0 +1,38 @@
+# Dependabot keeps the dependencies of this repository up to date:
+#   - the GitHub Actions used by the workflows
+#   - Go modules
+#
+# - It updates .github/workflows/actions.lock (gh-actions-lock) in the same
+#   pull request, and gh-actions-lock reads the github-actions cooldown below
+#   as its own fresh-release policy (it honors only default-days).
+# - Releases younger than 7 days are skipped, so a hijacked release is
+#   usually pulled before it reaches this repository.
+# - Minor and patch updates are grouped into one pull request per ecosystem;
+#   major updates stay separate so one breaking change does not block the rest.
+# - The go directive in go.mod is not updated by Dependabot.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      timezone: "Asia/Tokyo"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      timezone: "Asia/Tokyo"
+    cooldown:
+      default-days: 7
+    groups:
+      go-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
